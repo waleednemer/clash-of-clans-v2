@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<title>Clash Dashboard Pro</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Tahoma, Arial;
+    background:
+    radial-gradient(circle at top,#1b1b1b,#050505);
+    color:white;
+    min-height:100vh;
+}
+
+/* HEADER */
+/* FOOTER */
+
+.footer{
+
+    margin-top:40px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(255,255,255,0.03),
+    rgba(0,255,204,0.08)
+    );
+
+    border-top:
+    1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 -5px 25px rgba(0,0,0,0.35);
+}
+
+.footer h2{
+
+    color:#00ffd0;
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 15px #00ffd0;
+}
+
+.footer p{
+
+    font-size:18px;
+
+    color:#f1f1f1;
+
+    margin:10px 0;
+}
+
+.footer .nickname{
+
+    color:#00ff88;
+
+    font-weight:bold;
+
+    font-size:22px;
+}
+
+.footer .skills{
+
+    margin-top:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:14px;
+}
+
+.footer .skill{
+
+    background:
+    rgba(255,255,255,0.06);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    padding:12px 18px;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    transition:0.25s;
+}
+
+.footer .skill:hover{
+
+    background:
+    rgba(0,255,204,0.15);
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 15px rgba(0,255,204,0.35);
+}
+
+.header{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+    linear-gradient(
+    180deg,
+    rgba(0,255,204,0.10),
+    rgba(255,255,255,0.02)
+    );
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.45);
+}
+
+.header h1{
+
+    font-size:46px;
+
+    color:#00ffd0;
+
+    text-shadow:
+    0 0 18px #00ffd0;
+
+    margin-bottom:12px;
+}
+
+.player-info{
+
+    font-size:20px;
+
+    color:#f0f0f0;
+
+    margin-top:10px;
+}
+
+/* CLAN INFO */
+
+.clan-box{
+
+    margin-top:30px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+
+    width:92%;
+
+    margin-inline:auto;
+}
+
+.clan-card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    box-shadow:
+    0 0 15px rgba(0,0,0,0.4);
+
+    transition:0.25s;
+}
+
+.clan-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 25px rgba(0,255,204,0.25);
+}
+
+.clan-card h3{
+
+    color:#00ffd0;
+
+    margin-bottom:10px;
+
+    font-size:17px;
+}
+
+.clan-card p{
+
+    font-size:19px;
+
+    color:white;
+
+    font-weight:bold;
+}
+
+/* POWER BAR */
+
+.bar{
+
+    width:65%;
+
+    max-width:550px;
+
+    height:18px;
+
+    margin:30px auto 0;
+
+    background:#1d1d1d;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+
+    box-shadow:
+    inset 0 0 12px rgba(0,0,0,0.7);
+}
+
+.fill{
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #00ffd0,
+    #00ff88
+    );
+
+    box-shadow:
+    0 0 25px #00ffd0;
+}
+
+/* GRID */
+
+.container{
+
+    width:96%;
+
+    margin:auto;
+
+    padding:35px 0 60px;
+
+    columns:3 360px;
+
+    column-gap:22px;
+}
+
+/* CARD */
+
+.card{
+
+    display:inline-block;
+
+    width:100%;
+
+    margin-bottom:22px;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.07);
+
+    border-radius:24px;
+
+    padding:18px;
+
+    box-shadow:
+    0 0 22px rgba(0,0,0,0.45);
+
+    transition:0.25s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    break-inside:avoid;
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    right:0;
+
+    width:100%;
+    height:4px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #00ffd0,
+    transparent
+    );
+}
+
+.card:hover{
+
+    transform:
+    translateY(-5px);
+
+    box-shadow:
+    0 0 28px rgba(0,255,204,0.35);
+}
+
+/* CARD TITLE */
+
+.card h2{
+
+    color:#00ffd0;
+
+    font-size:24px;
+
+    margin-bottom:18px;
+
+    padding-bottom:12px;
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.08);
+}
+
+/* ITEMS */
+
+.item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:13px 15px;
+
+    margin-bottom:11px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-radius:15px;
+
+    transition:0.2s;
+
+    border:
+    1px solid rgba(255,255,255,0.03);
+}
+
+.item:hover{
+
+    background:
+    rgba(0,255,204,0.10);
+
+    transform:scale(1.01);
+}
+
+/* NAME */
+
+.name{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:16px;
+
+    color:#f1f1f1;
+
+    font-weight:500;
+}
+
+/* LEVEL */
+
+.level{
+
+    background:
+    linear-gradient(
+    90deg,
+    #00ffcc,
+    #00ff88
+    );
+
+    color:#000;
+
+    font-weight:bold;
+
+    padding:6px 12px;
+
+    border-radius:12px;
+
+    min-width:75px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 10px rgba(0,255,170,0.25);
+}
+
+/* أعضاء القبيلة */
+
+.member-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 14px;
+
+    margin-bottom:10px;
+
+    border-radius:14px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.03);
+}
+
+.member-name{
+
+    font-size:15px;
+
+    color:#fff;
+}
+
+.member-role{
+
+    color:#00ffd0;
+
+    font-size:14px;
+
+    font-weight:bold;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .container{
+        columns:1;
+        width:93%;
+    }
+
+    .header h1{
+        font-size:32px;
+    }
+
+    .bar{
+        width:90%;
+    }
+
+    .card h2{
+        font-size:20px;
+    }
+
+    .name{
+        font-size:14px;
+    }
+
+    .clan-box{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+    <h1>🎮 Clash Dashboard Pro</h1>
+
+    <div class="player-info">
+        🏰 {{ data.name }}
+        |
+        Town Hall {{ ai.th }}
+    </div>
+
+    <div class="player-info">
+        ⚡ القوة الكلية:
+        {{ ai.score }}/100
+        |
+        {{ ai.rank }}
+    </div>
+
+    <div class="player-info">
+        👷 عدد العمال:
+        {{ builders_count }}
+    </div>
+
+    <div class="player-info">
+        💎 الجواهر:
+        {{ data.gems|default("غير معروف") }}
+    </div>
+
+    <div class="player-info">
+        💰 الذهب:
+        {{ data.gold|default("غير معروف") }}
+        |
+        💜 الإكسير:
+        {{ data.elixir|default("غير معروف") }}
+    </div>
+
+    <div class="player-info">
+        🖤 الإكسير الأسود:
+        {{ data.darkElixir|default("غير معروف") }}
+    </div>
+
+    <div class="bar">
+        <div class="fill"
+        style="width:{{ ai.score }}%">
+        </div>
+    </div>
+
+    {% if clan %}
+
+    <div class="clan-box">
+
+        <div class="clan-card">
+            <h3>🛡️ اسم القبيلة</h3>
+            <p>{{ clan.name }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>⭐ نقاط القبيلة</h3>
+            <p>{{ clan.clanPoints }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🏆 انتصارات الحرب</h3>
+            <p>{{ clan.warWins }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>❌ خسائر الحرب</h3>
+            <p>{{ clan.warLosses }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🤝 التعادلات</h3>
+            <p>{{ war_ties }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>⚔️ مجموع الحروب</h3>
+            <p>{{ total_wars }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>👑 قائد القبيلة</h3>
+            <p>{{ leader_name }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🌍 موقع القبيلة</h3>
+            <p>{{ clan_location }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🗣️ لغة القبيلة</h3>
+            <p>{{ clan_language }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🔓 نوع القبيلة</h3>
+            <p>{{ clan_type }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🏅 دوري الحرب</h3>
+            <p>{{ clan_league }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🏆 الدوري المطلوب</h3>
+            <p>{{ required_league }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>🏰 قاعة المدينة المطلوبة</h3>
+            <p>{{ required_th }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>👥 عدد الأعضاء</h3>
+            <p>{{ members_count }}/50</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>⚔️ حالة الحرب</h3>
+            <p>{{ war_state }}</p>
+        </div>
+
+        <div class="clan-card">
+            <h3>⏳ الوقت المتبقي</h3>
+            <p>{{ war_time_left }}</p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- GRID -->
+<div class="container">
+
+<!-- HEROES -->
+<div class="card">
+
+<h2>👑 الأبطال والملوك</h2>
+
+{% for h in data.heroes %}
+<div class="item">
+
+<div class="name">
+👑 {{ translate_name(h.name) }}
+</div>
+
+<div class="level">
+Lv {{ h.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- PETS -->
+<div class="card">
+
+<h2>🐶 الحيوانات الأليفة</h2>
+
+{% for p in pets %}
+<div class="item">
+
+<div class="name">
+🐶 {{ translate_name(p.name) }}
+</div>
+
+<div class="level">
+Lv {{ p.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- ELIXIR TROOPS -->
+<div class="card">
+
+<h2>💙 جنود الإكسير</h2>
+
+{% for t in elixir_troops %}
+<div class="item">
+
+<div class="name">
+🏹 {{ translate_name(t.name) }}
+</div>
+
+<div class="level">
+Lv {{ t.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- DARK TROOPS -->
+<div class="card">
+
+<h2>🖤 جنود الإكسير الداكن</h2>
+
+{% for t in dark_troops %}
+<div class="item">
+
+<div class="name">
+⚔️ {{ translate_name(t.name) }}
+</div>
+
+<div class="level">
+Lv {{ t.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- SUPER TROOPS -->
+<div class="card">
+
+<h2>⭐ الجنود الخارقة</h2>
+
+{% for t in super_troops %}
+<div class="item">
+
+<div class="name">
+⭐ {{ translate_name(t.name) }}
+</div>
+
+<div class="level">
+Lv {{ t.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- BUILDER TROOPS -->
+<div class="card">
+
+<h2>🏠 قوات البنّاء</h2>
+
+{% for t in builder_troops %}
+<div class="item">
+
+<div class="name">
+🏠 {{ translate_name(t.name) }}
+</div>
+
+<div class="level">
+Lv {{ t.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- SIEGE -->
+<div class="card">
+
+<h2>🏰 آلات الحصار</h2>
+
+{% for s in siege_machines %}
+<div class="item">
+
+<div class="name">
+🏰 {{ translate_name(s.name) }}
+</div>
+
+<div class="level">
+Lv {{ s.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- SPELLS -->
+<div class="card">
+
+<h2>🧪 التعويذات</h2>
+
+{% for s in data.spells %}
+<div class="item">
+
+<div class="name">
+🧪 {{ translate_name(s.name) }}
+</div>
+
+<div class="level">
+Lv {{ s.level }}
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+<!-- أعضاء القبيلة -->
+<div class="card">
+
+<h2>👥 أعضاء القبيلة</h2>
+
+{% for member in clan_members %}
+
+<div class="member-item">
+
+<div class="member-name">
+🏅 {{ member.name }}
+</div>
+
+<div class="member-role">
+
+{% if member.role == "leader" %}
+👑 قائد
+
+{% elif member.role == "coLeader" %}
+⚔️ نائب
+
+{% elif member.role == "admin" %}
+🛡️ إداري
+
+{% else %}
+👤 عضو
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<!-- FOOTER -->
+<div class="footer">
+
+    <h2>
+        👨‍💻 مطور ومبرمج
+    </h2>
+
+    <p class="nickname">
+        Waleed-Nemer
+    </p>
+
+    <p>
+        مبرمج ومطور أنظمة وتطبيقات
+    </p>
+
+    <div class="skills">
+
+        <div class="skill">
+            <i class="fa-brands fa-python"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-php"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-html5"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-css3-alt"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-js"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-mobile-screen"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-laravel"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-flask"></i>
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-building"></i>
+        </div>
+
+    </div>
+
+    <p style="margin-top:25px;color:#888;">
+        © 2026 Clash Dashboard Pro
+    </p>
+
+</div>
+</body>
+</html>
